@@ -395,14 +395,21 @@ button:hover {
 
         <form id="answerForm">
 
-            <input
-                class="answer-box"
-                id="answerInput"
-                type="text"
-                placeholder="vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêu <3"
-                autocomplete="off"
-                required
-            >
+          
+ <input
+    class="answer-box"
+    id="answerInput"
+    type="text"
+    placeholder="Vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêu ❤️"
+    autocomplete="off"
+>
+const answerInput = document.getElementById('answerInput');
+
+const fixedText = 'Vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêu ❤️';
+
+answerInput.addEventListener('input', function() {
+    this.value = fixedText;
+});
 
             <br>
 
