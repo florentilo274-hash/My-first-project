@@ -481,16 +481,18 @@ function moveNo() {
     button.style.transform = `translate(${x}px, ${y}px)`;
 }
 
-
-/* NHẬP GÌ CŨNG THÀNH CÂU TRẢ LỜI CỐ ĐỊNH */
+/* NHẬP ĐẾN ĐÂU HIỆN CÂU TRẢ LỜI ĐẾN ĐẤY */
 
 const answerInput = document.getElementById("answerInput");
 
 const fixedText =
-    "Vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêu ❤️";
+    "Vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêuuu ❤️";
 
 answerInput.addEventListener("input", function() {
-    this.value = fixedText;
+    const length = this.value.length;
+
+    document.getElementById("result").textContent =
+        fixedText.substring(0, Math.min(length, fixedText.length));
 });
 
 
@@ -530,14 +532,6 @@ function createFalling() {
 setInterval(createFalling, 450);
 
 
-const answer = "Vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêuuu ❤️";
-
-document.getElementById("answerInput").addEventListener("input", function() {
-    const length = this.value.length;
-
-    document.getElementById("result").textContent =
-        answer.substring(0, length);
-});
 
 
 </body>
