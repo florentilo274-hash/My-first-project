@@ -382,12 +382,14 @@ input {
     </div>
 
     <input
-        type="text"
-        id="answerInput"
-        placeholder="Nhập câu trả lời của em..."
-        autocomplete="off"
-    >
+    type="text"
+    id="answerInput"
+    placeholder="Viết anh nghe đi nào..."
+    autocomplete="off"
+>
 
+<p id="result"></p>
+</div>
     <button class="primary" onclick="sendAnswer()">
         Gửi cho anh 💌
     </button>
@@ -527,6 +529,15 @@ function createFalling() {
 
 setInterval(createFalling, 450);
 
+<script>
+const answer = "Vì anh đẹp trai, hiền lành, tốt bụng, vui tính, đáng yêuuu ❤️";
+
+document.getElementById("answerInput").addEventListener("input", function() {
+    const length = this.value.length;
+
+    document.getElementById("result").textContent =
+        answer.substring(0, length);
+});
 </script>
 
 </body>
